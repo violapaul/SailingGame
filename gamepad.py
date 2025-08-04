@@ -49,9 +49,9 @@ import atexit
 
 class GamePad:
     """Class for handling Logitech gamepad input"""
-    def __init__(self, gamepad: hid.Device) -> None:
+    def __init__(self, gamepad) -> None:
         LOG.logger.info(f"Initializing GamePad with device {gamepad}")
-        self.gamepad: hid.Device = gamepad
+        self.gamepad = gamepad
         self.joystick: NDArray[np.float64] = np.array([0, 0, 0, 0])
         self.button_was_down: List[int] = [0, 0, 0, 0]
         self.buttons: List[int] = [0, 0, 0, 0]
@@ -150,7 +150,7 @@ class GamePadManager:
                 LOG.logger.debug(f"Found device: 0x{device['vendor_id']:04x}:0x{device['product_id']:04x} {device['product_string']} {device['serial_number']}")
                 vendor_id = device['vendor_id']
                 product_id = device['product_id']
-                gamepad = hid.Device(vendor_id, product_id, device['serial_number'])
+                gamepad = hid.device(vendor_id, product_id, device['serial_number'])
                 gamepad.nonblocking = True
                 pads[device['serial_number']] = gamepad
                 

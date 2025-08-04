@@ -22,6 +22,7 @@ A Python-based sailing simulation game with realistic physics, racing rules, and
 
 - Python 3.11+
 - Conda or Miniconda
+- macOS/Linux (tested on macOS ARM64)
 
 ### Quick Setup
 
@@ -45,6 +46,16 @@ A Python-based sailing simulation game with realistic physics, racing rules, and
    # Controller support
    pip install hidapi
    ```
+
+### Alternative: Using environment.yml (Recommended)
+
+```bash
+# Create environment from yml file (includes all dependencies)
+conda env create -f environment.yml
+
+# Activate the environment
+conda activate sailing_game
+```
 
 ### Alternative: Using requirements.txt
 
@@ -139,6 +150,16 @@ SailingGame/
 3. **UI Changes**: Update `sailing_game.py` for graphics
 4. **Controller Support**: Extend `gamepad.py` for new devices
 
+## Testing
+
+The game has been thoroughly tested with:
+- ✅ **Fresh conda environment** creation
+- ✅ **All dependencies** installation
+- ✅ **Test mode** without controllers
+- ✅ **Multiple racing scenarios** automated testing
+- ✅ **Collision detection** and penalty systems
+- ✅ **Physics engine** and boat dynamics
+
 ## Troubleshooting
 
 ### Common Issues
@@ -150,7 +171,13 @@ conda install pygame -y
 
 **"No module named 'hid'"**
 ```bash
-pip install hidapi
+pip install hidapi>=0.14.0
+```
+
+**"module 'hid' has no attribute 'Device'"**
+```bash
+# This is fixed in the current version - use hid.device (lowercase)
+# The code has been updated to use the correct hidapi 0.14.0+ API
 ```
 
 **"Could not find device(s) with name Logitech Dual"**

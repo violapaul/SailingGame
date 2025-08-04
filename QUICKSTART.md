@@ -2,14 +2,25 @@
 
 Get the sailing game running in under 5 minutes!
 
-## Option 1: Automatic Setup (Recommended)
+## Option 1: Environment.yml (Recommended)
+
+```bash
+# Create environment from yml file
+conda env create -f environment.yml
+
+# Activate and test
+conda activate sailing_game
+python sailing_game.py --test
+```
+
+## Option 2: Automatic Setup Script
 
 ```bash
 # Run the setup script
 python setup.py
 ```
 
-## Option 2: Manual Setup
+## Option 3: Manual Setup
 
 ```bash
 # Create environment
@@ -18,7 +29,7 @@ conda activate sailing_game
 
 # Install dependencies
 conda install pygame numpy pandas matplotlib scipy -y
-pip install hidapi
+pip install hidapi>=0.14.0
 ```
 
 ## Test the Game
@@ -30,6 +41,12 @@ conda activate sailing_game
 # Run in test mode (no controllers needed)
 python sailing_game.py --test
 ```
+
+**Expected Output:**
+- Game window opens
+- Automated boat races run through multiple scenarios
+- Collision detection and penalties work
+- Racing rules are tested automatically
 
 You should see:
 - A game window opening
